@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Hub - Shop Gear</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --track-red: #b33629;
+            --track-red-light: #c44335;
+            --accent-cyan: #00E5FF;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+        }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(18, 18, 18, 0.95);
+            border-bottom: 2px solid var(--track-red);
+            z-index: 1000;
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+        .logo span { color: var(--track-red-light); }
+        nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover, nav ul li a.active { color: var(--accent-cyan); }
+        
+        main {
+            max-width: 1200px;
+            margin: 120px auto 40px auto;
+            padding: 0 20px;
+        }
+        h1 { font-size: 2.5rem; border-left: 4px solid var(--track-red-light); padding-left: 15px; margin-bottom: 10px; }
+        .subtitle { color: var(--text-muted); margin-bottom: 40px; }
+        
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-cyan);
+        }
+        
+        /* --- GRAPHIC ACCENT CONTAINER & ICONS --- */
+        .product-graphic-box {
+            background-color: #252525;
+            height: 160px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            border: 1px dashed #444;
+            position: relative;
+        }
+        
+        /* Vector Track Spikes Shape Override */
+        .icon-spikes {
+            width: 70px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--track-red-light), #900);
+            clip-path: polygon(0% 80%, 20% 30%, 55% 20%, 90% 45%, 100% 75%, 85% 85%, 50% 85%, 25% 95%);
+            position: relative;
+            border-radius: 0 4px 8px 12px;
+        }
+        .icon-spikes::before {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 15px; width: 4px; height: 8px;
+            background: #fff; clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+        .icon-spikes::after {
+            content: '';
+            position: absolute;
+            bottom: -8px; left: 35px; width: 4px; height: 8px;
+            background: #fff; clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        /* Vector Water Bottle Shape Override */
+        .icon-bottle {
+            width: 32px;
+            height: 75px;
+            background: linear-gradient(to right, #00b0ff, #0077c2);
+            border-radius: 6px 6px 4px 4px;
+            position: relative;
+        }
+        .icon-bottle::before {
+            content: '';
+            position: absolute;
+            top: -10px; left: 6px; width: 20px; height: 10px;
+            background: #333; border-radius: 3px 3px 0 0;
+        }
+        .icon-bottle::after {
+            content: '';
+            position: absolute;
+            top: 25px; left: 0; width: 100%; height: 12px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Vector Racing Jersey Shape Override */
+        .icon-jersey {
+            width: 55px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffd600, #ffab00);
+            clip-path: polygon(20% 0%, 35% 15%, 65% 15%, 80% 0%, 100% 15%, 90% 35%, 90% 100%, 10% 100%, 10% 35%, 0% 15%);
+            position: relative;
+        }
+        .icon-jersey::before {
+            content: '';
+            position: absolute;
+            top: 25px; left: 10px; width: 35px; height: 6px;
+            background: var(--track-red);
+        }
+
+        /* Vector Lap Counter Timer Override */
+        .icon-timer {
+            width: 50px;
+            height: 50px;
+            background: #333;
+            border: 5px solid #fff;
+            border-radius: 50%;
+            position: relative;
+        }
+        .icon-timer::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 21px; width: 4px; height: 22px;
+            background: var(--accent-cyan);
+            transform-origin: bottom center;
+            transform: rotate(30deg);
+        }
+        .icon-timer::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: 18px; width: 14px; height: 6px;
+            background: #fff;
+        }
+
+        .product-card h3 { margin: 0 0 8px 0; color: #fff; font-size: 1.25rem; }
+        .product-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.45; margin: 0 0 15px 0; }
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        .price { font-size: 1.2rem; font-weight: bold; color: var(--accent-cyan); }
+        .buy-btn {
+            background-color: var(--track-red);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .buy-btn:hover { background-color: var(--track-red-light); }
+        footer { text-align: center; padding: 60px 0; color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">TRACK<span>HUB</span></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sprints.html">Sprints</a></li>
+                <li><a href="middle-distance.html">Middle Distance</a></li>
+                <li><a href="long-distance.html">Long Distance</a></li>
+                <li><a href="game.html">Arcade Game</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Track Gear Pro-Shop</h1>
+        <p class="subtitle">Equip yourself with elite performance running gear optimized specifically for flat oval tracks.</p>
+        
+        <div class="shop-grid">
+            <div class="product-card">
+                <div>
+                    <div class="product-graphic-box">
+                        <div class="icon-spikes"></div>
+                    </div>
+                    <h3>"Lightning Bolts" Track Spikes</h3>
+                    <p>Ultra-aggressive sprint plate configuration engineered to dig deep into the track surface for immediate traction and maximal push-off velocity.</p>
+                </div>
+                <div class="product-meta">
+                    <span class="price">$145.00</span>
+                    <button class="buy-btn" onclick="alert('Added Lightning Bolts Spikes to your workout bag!')">Buy Gear</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="product-graphic-box">
+                        <div class="icon-bottle"></div>
+                    </div>
+                    <h3>The Hydro-Chute Fuel Tank</h3>
+                    <p>High-flow insulated hydration cell with a textured lock grip. Keeps electrolytes freezing cold during grueling repeat workout sessions between intervals.</p>
+                </div>
+                <div class="product-meta">
+                    <span class="price">$28.00</span>
+                    <button class="buy-btn" onclick="alert('Added Hydro-Chute Fuel Tank to your bag!')">Buy Gear</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="product-graphic-box">
+                        <div class="icon-jersey"></div>
+                    </div>
+                    <h3>Aero-Strut Speed Singlet</h3>
+                    <p>Featherlight, zero-chafe running jersey woven with aerodynamic channels to minimize wind drag while hitting maximum top-end terminal speeds.</p>
+                </div>
+                <div class="product-meta">
+                    <span class="price">$45.00</span>
+                    <button class="buy-btn" onclick="alert('Added Aero-Strut Singlet to your gear pool!')">Buy Gear</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="product-graphic-box">
+                        <div class="icon-timer"></div>
+                    </div>
+                    <h3>Pace-Master Split Chrono</h3>
+                    <p>Heavy-duty multi-lap timing computer built for recording quick interval splits down to 100th of a second right on the running lane lines.</p>
+                </div>
+                <div class="product-meta">
+                    <span class="price">$35.00</span>
+                    <button class="buy-btn" onclick="alert('Added Pace-Master Chrono to your training toolkits!')">Buy Gear</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Track Hub Project. Built for Web Development.</p>
+    </footer>
+</body>
+</html>

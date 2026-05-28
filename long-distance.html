@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Long Distance - Track Hub</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --track-red: #b33629;
+            --track-red-light: #c44335;
+            --accent-cyan: #00E5FF;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+        body { margin: 0; background-color: var(--bg-dark); font-family: 'Segoe UI', sans-serif; color: var(--text-main); }
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: rgba(18, 18, 18, 0.95); border-bottom: 2px solid var(--track-red); z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--text-main); }
+        .logo span { color: var(--track-red-light); }
+        nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        nav ul li a:hover, nav ul li a.active { color: var(--accent-cyan); }
+        
+        main { max-width: 1200px; margin: 120px auto 40px auto; padding: 0 20px; }
+        h1 { font-size: 2.5rem; border-left: 4px solid var(--track-red-light); padding-left: 15px; margin-bottom: 30px; }
+        .race-grid { display: grid; grid-template-columns: 2fr 1.2fr; gap: 30px; }
+        @media (max-width: 768px) { .race-grid { grid-template-columns: 1fr; } }
+        .race-info p { line-height: 1.7; color: #dddddd; font-size: 1.1rem; }
+        .athlete-panel { background-color: #252525; padding: 25px; border-radius: 8px; border: 1px solid #333; }
+        .athlete-panel h3 { margin-top: 0; color: var(--accent-cyan); font-size: 1.3rem; margin-bottom: 15px; }
+        .athlete-list { list-style: none; padding: 0; margin: 0; }
+        .athlete-list li { padding: 15px 0; border-bottom: 1px solid #333; }
+        .athlete-list li:last-child { border-bottom: none; }
+        .video-link { display: inline-block; margin-top: 6px; font-size: 0.85rem; color: #ff4444; text-decoration: none; font-weight: bold; }
+        .video-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">TRACK<span>HUB</span></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sprints.html">Sprints</a></li>
+                <li><a href="middle-distance.html">Middle Distance</a></li>
+                <li><a href="long-distance.html" class="active">Long Distance</a></li>
+                <li><a href="game.html">Arcade Game</a></li>
+                <li><a href="shop.html">Shop</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Long-Distance Events (5,000m, 10,000m)</h1>
+        <div class="race-grid">
+            <div class="race-info">
+                <p>Long-distance track events test the absolute limits of aerobic capacity, mental endurance, and running efficiency over flat ground. Covering 12.5 laps (5,000m) or 25 laps (10,000m) on an outdoor running circuit, these flat racing formats require runners to lock into strict lap splits while dynamically adjusting to tactical surges from opponents. Success depends on maintaining a smooth running stride to conserve energy for a fierce kick down the final straightaway.</p>
+            </div>
+            <div class="athlete-panel">
+                <h3>Iconic Long-Distance Runners</h3>
+                <ul class="athlete-list">
+                    <li>
+                        <strong>Kenenisa Bekele</strong> (ETH) <br>
+                        Long-Distance Legend <br>
+                        <a class="video-link" href="https://www.youtube.com/watch?v=5yw4DpeES_8" target="_blank">▶ Watch Race Video</a>
+                    </li>
+                    <li>
+                        <strong>Tirunesh Dibaba</strong> (ETH) <br>
+                        Multiple Olympic Gold Medalist <br>
+                        <a class="video-link" href="https://www.youtube.com/watch?v=SngR986GzXk&pp=ygUPVGlydW5lc2ggRGliYWJh" target="_blank">▶ Watch Race Video</a>
+                    </li>
+                    <li>
+                        <strong>Joshua Cheptegei</strong> (UGA) <br>
+                        5,000m & 10,000m World Record Holder <br>
+                        <a class="video-link" href="https://www.youtube.com/watch?v=Hz9Z7A2UA68&pp=ygUQSm9zaHVhIENoZXB0ZWdladIHCQkECwGHKiGM7w%3D%3D" target="_blank">▶ Watch Race Video</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

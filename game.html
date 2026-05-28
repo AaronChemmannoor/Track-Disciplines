@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spacebar Sprint Arcade - Track Hub</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --track-red: #b33629;
+            --track-red-light: #c44335;
+            --accent-cyan: #00E5FF;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+        body { margin: 0; background-color: var(--bg-dark); font-family: 'Segoe UI', sans-serif; color: var(--text-main); }
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: rgba(18, 18, 18, 0.95); border-bottom: 2px solid var(--track-red); z-index: 1000; }
+        nav { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--text-main); }
+        .logo span { color: var(--track-red-light); }
+        nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+        nav ul li a:hover, nav ul li a.active { color: var(--accent-cyan); }
+        
+        main { max-width: 1200px; margin: 120px auto 40px auto; padding: 0 20px; text-align: center; }
+        h1 { font-size: 2.5rem; margin-bottom: 5px; }
+        .subtitle { color: var(--text-muted); margin-bottom: 30px; }
+        
+        #arcade-section {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: var(--bg-card);
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+        }
+        canvas { background-color: #444; border: 4px solid #fff; border-radius: 4px; max-width: 100%; height: auto; }
+        #instructions { margin-top: 15px; font-size: 1.2rem; font-weight: bold; color: #55ff55; animation: arcadeBlink 1.5s infinite; }
+        @keyframes arcadeBlink { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">TRACK<span>HUB</span></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sprints.html">Sprints</a></li>
+                <li><a href="middle-distance.html">Middle Distance</a></li>
+                <li><a href="long-distance.html">Long Distance</a></li>
+                <li><a href="game.html" class="active">Arcade Game</a></li>
+                <li><a href="shop.html">Shop</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Interactive Arcade: 100m Spacebar Sprint</h1>
+        <p class="subtitle">Rapidly tap your keyboard spacebar to accelerate lane 3 down the straightaway track!</p>
+        
+        <div id="arcade-section">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+            <div id="instructions">Press SPACEBAR to Start / Sprint!</div>
+        </div>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const instructions = document.getElementById('instructions');
+
+        let gameStarted = false, gameOver = false, standings = [];
+        let startTime = 0, elapsedTime = 0, playerFinalTime = "0.00";
+
+        const LANE_COUNT = 5, LANE_HEIGHT = canvas.height / LANE_COUNT;
+        const START_LINE_X = 60, FINISH_LINE_X = canvas.width - 80;
+        let runners = [];
+        
+        function initGame() {
+            runners = []; standings = []; gameOver = false; startTime = 0; elapsedTime = 0; playerFinalTime = "0.00";
+            const npcBehaviors = [
+                { type: 'constant', baseSpeed: 1.85 },
+                { type: 'constant', baseSpeed: 2.15 },
+                { type: 'player',   baseSpeed: 0 },
+                { type: 'variable', baseSpeed: 2.00 },
+                { type: 'constant', baseSpeed: 2.45 }
+            ];
+            for (let i = 0; i < LANE_COUNT; i++) {
+                const behavior = npcBehaviors[i];
+                runners.push({
+                    id: i, isPlayer: behavior.type === 'player', behaviorType: behavior.type,
+                    x: START_LINE_X, y: (i * LANE_HEIGHT) + (LANE_HEIGHT / 2), radius: 14,
+                    speed: behavior.baseSpeed, finished: false,
+                    color: behavior.type === 'player' ? '#00E5FF' : '#FF3366',
+                    name: behavior.type === 'player' ? 'You' : `Lane ${i + 1}`
+                });
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (!gameStarted) {
+                    gameStarted = true;
+                    startTime = performance.now();
+                    instructions.innerText = "MASH IT!";
+                }
+                if (!gameOver && !runners[2].finished) {
+                    runners[2].speed += 1.75;
+                }
+                if (gameOver) {
+                    initGame();
+                    gameStarted = true;
+                    startTime = performance.now();
+                    instructions.innerText = "MASH IT!";
+                }
+            }
+        });
+
+        function update() {
+            if (gameStarted && !gameOver) {
+                elapsedTime = (performance.now() - startTime) / 1000;
+                let allFinished = true;
+                runners.forEach(runner => {
+                    if (!runner.finished) {
+                        if (runner.isPlayer) {
+                            runner.speed *= 0.91;
+                            runner.x += runner.speed;
+                        } else if (runner.behaviorType === 'constant') {
+                            runner.x += runner.speed;
+                        } else if (runner.behaviorType === 'variable') {
+                            let pacingVariance = Math.sin(Date.now() / 350) * 0.45;
+                            runner.x += (runner.speed + pacingVariance);
+                        }
+                        if (runner.x < START_LINE_X) runner.x = START_LINE_X;
+                        if (runner.x >= FINISH_LINE_X) {
+                            runner.x = FINISH_LINE_X;
+                            runner.finished = true;
+                            standings.push(runner);
+                            if (runner.isPlayer) playerFinalTime = elapsedTime.toFixed(2);
+                        }
+                    }
+                    if (!runner.finished) allFinished = false;
+                });
+                if (allFinished) { gameOver = true; handleGameOver(); }
+            }
+        }
+
+        function handleGameOver() {
+            const playerRank = standings.findIndex(r => r.isPlayer) + 1;
+            let suffix = playerRank === 1 ? 'st' : playerRank === 2 ? 'nd' : playerRank === 3 ? 'rd' : 'th';
+            setTimeout(() => {
+                alert(`Race Finished!\nPlace: ${playerRank}${suffix}\nTime: ${playerFinalTime} seconds`);
+                instructions.innerText = "Press SPACEBAR to restart!";
+                gameStarted = false;
+            }, 100);
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < LANE_COUNT; i++) {
+                ctx.fillStyle = i % 2 === 0 ? '#b33629' : '#c44335';
+                ctx.fillRect(0, i * LANE_HEIGHT, canvas.width, LANE_HEIGHT);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(0, i * LANE_HEIGHT); ctx.lineTo(canvas.width, i * LANE_HEIGHT); ctx.stroke();
+            }
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(START_LINE_X, 0); ctx.lineTo(START_LINE_X, canvas.height); ctx.stroke();
+            for (let i = 0; i < LANE_COUNT; i++) {
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 18px Arial'; ctx.textAlign = 'center';
+                ctx.fillText(`${i + 1}`, START_LINE_X - 25, i * LANE_HEIGHT + (LANE_HEIGHT / 2));
+            }
+            ctx.strokeStyle = '#FFF'; ctx.lineWidth = 6; ctx.setLineDash([10, 10]);
+            ctx.beginPath(); ctx.moveTo(FINISH_LINE_X, 0); ctx.lineTo(FINISH_LINE_X, canvas.height); ctx.stroke();
+            ctx.setLineDash([]);
+            runners.forEach(runner => {
+                ctx.fillStyle = runner.color; ctx.beginPath(); ctx.arc(runner.x, runner.y, runner.radius, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.fillStyle = '#fff'; ctx.font = '11px Arial'; ctx.textAlign = 'center';
+                ctx.fillText(runner.name, runner.x, runner.y - 20);
+            });
+            let displayTime = (runners[2] && runners[2].finished) ? playerFinalTime : elapsedTime.toFixed(2);
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.6)'; ctx.fillRect(canvas.width - 150, 15, 130, 35);
+            ctx.fillStyle = '#55ff55'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'right';
+            ctx.fillText(`${displayTime}s`, canvas.width - 35, 32);
+        }
+
+        function loop() { update(); draw(); requestAnimationFrame(loop); }
+        initGame(); loop();
+    </script>
+</body>
+</html>

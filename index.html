@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Hub - Home</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --track-red: #b33629;
+            --track-red-light: #c44335;
+            --accent-cyan: #00E5FF;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-main);
+        }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(18, 18, 18, 0.95);
+            border-bottom: 2px solid var(--track-red);
+            z-index: 1000;
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+        .logo span { color: var(--track-red-light); }
+        nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: var(--text-muted); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover, nav ul li a.active { color: var(--accent-cyan); }
+        
+        main {
+            max-width: 1200px;
+            margin: 120px auto 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        .subtitle { color: var(--text-muted); font-size: 1.2rem; margin-bottom: 50px; }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .menu-card {
+            background-color: var(--bg-card);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            text-decoration: none;
+            color: #fff;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+        .menu-card h2 { margin-top: 0; color: var(--track-red-light); }
+        .menu-card p { color: var(--text-muted); line-height: 1.5; font-size: 0.95rem; }
+        footer { text-align: center; padding: 60px 0; color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">TRACK<span>HUB</span></div>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="sprints.html">Sprints</a></li>
+                <li><a href="middle-distance.html">Middle Distance</a></li>
+                <li><a href="long-distance.html">Long Distance</a></li>
+                <li><a href="game.html">Arcade Game</a></li>
+                <li><a href="shop.html">Shop</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Track Portal</h1>
+        <p class="subtitle">Select a discipline to learn about running events and athletes, or head over to the arcade track.</p>
+        
+        <div class="menu-grid">
+            <a href="sprints.html" class="menu-card">
+                <h2>Sprints</h2>
+                <p>Explosive, maximum-velocity short running dashes including the iconic 100m, 200m, and 400m flat races.</p>
+            </a>
+            <a href="middle-distance.html" class="menu-card">
+                <h2>Middle Distance</h2>
+                <p>A calculated balance of tactical lane navigation, threshold pacing, and the final 800m/1500m flat running kick.</p>
+            </a>
+            <a href="long-distance.html" class="menu-card">
+                <h2>Long Distance</h2>
+                <p>The ultimate endurance gauntlet of flat oval racing across tactical 5,000m and 10,000m distance events.</p>
+            </a>
+            <a href="game.html" class="menu-card" style="border-color: rgba(0, 229, 255, 0.2)">
+                <h2 style="color: var(--accent-cyan)">Spacebar Sprint</h2>
+                <p>Step up to lane 3, test your physical typing mechanics, and blast down the 100m straightaway.</p>
+            </a>
+            <a href="shop.html" class="menu-card">
+                <h2>Gear Shop</h2>
+                <p>Explore the essential training equipment, racing flats, and apparel needed to run on the track.</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Track Hub Project. Built for Web Development.</p>
+    </footer>
+</body>
+</html>
